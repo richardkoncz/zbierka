@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moja zbierka</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#2f5d50">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>📚 Moja zbierka</h1>
+
+  <section class="card" id="addCard">
+    <div class="tabs" id="type">
+      <button data-t="CD" class="on">💿 CD</button>
+      <button data-t="DVD">📀 DVD</button>
+      <button data-t="Kniha">📖 Kniha</button>
+    </div>
+
+    <button class="p" id="scanBtn">📷 Skenovať čiarový kód</button>
+    <div id="scanBox" hidden>
+      <video id="video" playsinline muted></video>
+      <button class="s" id="scanStop">Zavrieť kameru</button>
+    </div>
+
+    <label>Alebo zadaj kód ručne (EAN / ISBN)</label>
+    <div class="row2">
+      <input type="text" id="c" inputmode="numeric" placeholder="napr. 9788020400000">
+      <button class="s" id="lookup">Vyhľadať</button>
+    </div>
+    <div class="status" id="status" hidden></div>
+
+    <div class="cover" id="coverBox" hidden><img id="cover" alt=""></div>
+    <label id="l1">Interpret</label><input type="text" id="a">
+    <label id="l2">Názov</label><input type="text" id="t">
+    <div class="row">
+      <div><label>Rok</label><input type="text" id="y" inputmode="numeric"></div>
+      <div><label>Poznámka</label><input type="text" id="n" placeholder="voliteľné"></div>
+    </div>
+    <button class="p" id="save">Uložiť do zbierky</button>
+  </section>
+
+  <section class="card">
+    <div class="row"><input type="search" id="q" placeholder="🔍 Hľadať…"><select id="f"><option value="">Všetko</option><option>CD</option><option>DVD</option><option>Kniha</option></select></div>
+    <p class="cnt" id="cnt"></p>
+    <div id="list"></div>
+  </section>
+
+  <section class="card">
+    <b>Záloha a prenos</b>
+    <p class="cnt">Dáta sú uložené len v tomto telefóne. Rob si zálohu.</p>
+    <div class="row">
+      <button class="s" id="expJson">⬇ JSON</button>
+      <button class="s" id="expCsv">⬇ CSV (Excel)</button>
+      <label class="s filebtn">⬆ Import<input type="file" id="imp" accept="application/json,.json" hidden></label>
+    </div>
+  </section>
+</main>
+<script src="vendor/zxing.min.js"></script>
+<script src="storage.js"></script>
+<script src="lookup.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
